@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynapSync Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .login-card {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 350px;
+        }
+        .login-card h2 {
+            color: #3498db;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+        .login-card p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        #login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #login-btn:hover {
+            background-color: #219d55;
+        }
+        #error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-weight: 500;
+            display: none;
+        }
+        .security-note {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #34495e;
+            padding-top: 15px;
+            border-top: 1px dashed #ecf0f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>SynapSync Login</h2>
+        <p>User Segmentation Mockup</p>
+        <div id="status-message"></div>
+
+        <div class="input-group">
+            <label for="username">User Email (Mock ID)</label>
+            <input type="email" id="username" value="priya@zoho.com" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Password (Any Value)</label>
+            <input type="password" id="password" value="hackathon" required>
+        </div>
+        <button id="login-btn">Secure Login via OAuth Mock</button>
+        <div id="error-message">Invalid credentials or permissions.</div>
+
+        <div class="security-note">
+            In production, we use **OAuth 2.0** to retrieve **Just-in-Time** calendar data. No passwords or raw calendar data are stored.
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginBtn = document.getElementById('login-btn');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorMessageDiv = document.getElementById('error-message');
+
+            const AUTH_MOCK_USER = "priya@zoho.com";
+            const AUTH_MOCK_PASS = "hackathon"; // Any value works for the mock
+
+            loginBtn.addEventListener('click', () => {
+                errorMessageDiv.style.display = 'none';
+
+                const username = usernameInput.value.trim().toLowerCase();
+                const password = passwordInput.value.trim();
+
+                if (username === AUTH_MOCK_USER && password) {
+                    // MOCK SUCCESS: Store the user ID and authenticate flag
+                    localStorage.setItem('synapsync_user_id', username);
+                    localStorage.setItem('isAuthenticated', 'true');
+                    
+                    // Redirect to the main application dashboard
+                    window.location.href = 'index.html'; 
+                } else {
+                    errorMessageDiv.style.display = 'block';
+                }
+            });
+
+            // Auto-redirect if already logged in (good UX)
+            if (localStorage.getItem('isAuthenticated') === 'true') {
+                 window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+[
+  {
+    "date": "2025-07-15",
+    "topic": "Q3 Kick-off for Product X",
+    "attendees": ["Priya (IN)", "Max (DE)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "Vendor Lead", "style": "Data-driven"},
+      {"name": "Max (DE)", "role": "Distributor", "style": "Relationship-focused"}
+    ],
+    "outcome": "Agreed to push 'Product X' into the German market with a 3-month promotional campaign.",
+    "transcript": [
+      {"speaker": "Priya", "line": "Great to connect, Max. We are very excited about the Product X campaign in Germany.", "sentiment": "positive"},
+      {"speaker": "Max", "line": "Likewise, Priya. The initial feedback is positive, but we have a concern about the marketing assets arriving on time.", "sentiment": "negative"},
+      {"speaker": "Priya", "line": "I understand the concern. I'll personally ensure they are expedited. We see this as a huge success for both of us.", "sentiment": "positive"},
+      {"speaker": "Max", "line": "Excellent. That resolves my main issue. Let's make this work.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-07-16",
+    "topic": "API Integration Technical Review",
+    "attendees": ["Omar (US)", "Chandra (IN)"],
+    "participant_details": [
+      {"name": "Omar (US)", "role": "Eng. Manager", "style": "Solution-oriented"},
+      {"name": "Chandra (IN)", "role": "Tech Lead", "style": "Detail-oriented"}
+    ],
+    "outcome": "Identified a latency bottleneck in the authentication service. Chandra to lead the fix.",
+    "transcript": [
+      {"speaker": "Omar", "line": "The latest performance tests show a 400ms delay on API calls. We need to zero in on this.", "sentiment": "neutral"},
+      {"speaker": "Chandra", "line": "My team believes it is the geo-redundancy check. We can refactor it over the next week to eliminate the bottleneck.", "sentiment": "neutral"},
+      {"speaker": "Omar", "line": "Refactoring sounds good. Can we aim for a 5-day delivery for the fix?", "sentiment": "positive"},
+      {"speaker": "Chandra", "line": "Affirmative, we'll deliver the patch by EOD next Tuesday.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-07-22",
+    "topic": "Review of Q3 Budget Allocation",
+    "attendees": ["Priya (IN)", "Max (DE)", "Omar (US)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "Finance Director", "style": "Cost-conscious"},
+      {"name": "Max (DE)", "role": "Regional Head", "style": "Growth-minded"},
+      {"name": "Omar (US)", "role": "Marketing Head", "style": "Experimental"}
+    ],
+    "outcome": "Approved Max's budget for the German campaign but scaled back Omar's experimental budget by 15%.",
+    "transcript": [
+      {"speaker": "Priya", "line": "Omar, the ROI on last quarter's experimental push was too low. We can't justify the current ask.", "sentiment": "negative"},
+      {"speaker": "Omar", "line": "I disagree. The data was noisy, but the long-term potential is high. We need to invest now.", "sentiment": "negative"},
+      {"speaker": "Max", "line": "Priya, can we meet halfway? Omar needs runway, but our core business in Germany is low-risk.", "sentiment": "neutral"},
+      {"speaker": "Priya", "line": "Okay, Max. I'll fund your request fully. Omar, I'll approve 85% of your experimental budget.", "sentiment": "neutral"},
+      {"speaker": "Omar", "line": "Understood. We will make it work.", "sentiment": "neutral"}
+    ]
+  },
+  {
+    "date": "2025-07-25",
+    "topic": "Finalizing the Sydney Client Deal",
+    "attendees": ["Sarah (AU)", "Kenji (JP)"],
+    "participant_details": [
+      {"name": "Sarah (AU)", "role": "Legal Counsel", "style": "Risk-averse"},
+      {"name": "Kenji (JP)", "role": "Account Manager", "style": "Client-focused"}
+    ],
+    "outcome": "Signed the contract after resolving the indemnity clause. Deal closed.",
+    "transcript": [
+      {"speaker": "Sarah", "line": "Kenji, the client accepted the redline on the indemnity clause. We are good to go on our end.", "sentiment": "positive"},
+      {"speaker": "Kenji", "line": "That's fantastic news, Sarah! I've already sent the final version for their signature. Great work.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-08-01",
+    "topic": "System Downtime Post-Mortem",
+    "attendees": ["Omar (US)", "Chandra (IN)"],
+    "participant_details": [
+      {"name": "Omar (US)", "role": "Eng. Manager", "style": "Accountability-driven"},
+      {"name": "Chandra (IN)", "role": "Tech Lead", "style": "Factual"}
+    ],
+    "outcome": "Root cause identified as a bad database configuration change. Implemented a 4-eye review process for all future production changes.",
+    "transcript": [
+      {"speaker": "Omar", "line": "The 3-hour outage was unacceptable. What exactly failed?", "sentiment": "negative"},
+      {"speaker": "Chandra", "line": "A single-line change to the DB config was deployed without the full regression suite. The process failed, not the engineer.", "sentiment": "neutral"},
+      {"speaker": "Omar", "line": "Agreed. We need a formal change management process now. No more single points of failure.", "sentiment": "neutral"},
+      {"speaker": "Chandra", "line": "My team is drafting the new process document now.", "sentiment": "neutral"}
+    ]
+  },
+  {
+    "date": "2025-08-05",
+    "topic": "Social Media Campaign Creative Approval",
+    "attendees": ["Max (DE)", "Leila (AE)"],
+    "participant_details": [
+      {"name": "Max (DE)", "role": "Marketing Strategist", "style": "Brand-conscious"},
+      {"name": "Leila (AE)", "role": "Creative Lead", "style": "Visual-focused"}
+    ],
+    "outcome": "Approved the primary video assets but requested minor changes to the headline copy for regional resonance.",
+    "transcript": [
+      {"speaker": "Max", "line": "Leila, the video quality is superb. The German team loves the dynamic visuals.", "sentiment": "positive"},
+      {"speaker": "Leila", "line": "Thanks, Max! We put a lot of effort into localizing the look and feel.", "sentiment": "positive"},
+      {"speaker": "Max", "line": "Just one small thing: the headline 'Unleash the Power' is a bit too generic. Can we try 'Ihr Erfolg beginnt jetzt'?", "sentiment": "neutral"},
+      {"speaker": "Leila", "line": "Great suggestion. We'll update the copy immediately.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-08-10",
+    "topic": "Hiring Strategy for Q4",
+    "attendees": ["Priya (IN)", "Kenji (JP)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "HR Head", "style": "Process-driven"},
+      {"name": "Kenji (JP)", "role": "Regional VP", "style": "Urgency-focused"}
+    ],
+    "outcome": "Prioritized hiring for 5 critical engineering roles and deferred 2 marketing positions until Q1 2026.",
+    "transcript": [
+      {"speaker": "Kenji", "line": "Priya, we need to hire 7 people now. The backlog is growing too quickly.", "sentiment": "negative"},
+      {"speaker": "Priya", "line": "I understand the pressure, Kenji, but our budget only supports 5 right now. We need to focus on engineering first.", "sentiment": "neutral"},
+      {"speaker": "Kenji", "line": "If we absolutely must prioritize, then the engineering roles take precedence. Let's start the search immediately.", "sentiment": "neutral"},
+      {"speaker": "Priya", "line": "The job descriptions for the 5 engineering roles are already posted. I'll update the marketing timelines.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-08-18",
+    "topic": "Security Policy Update Training",
+    "attendees": ["Sarah (AU)", "Leila (AE)"],
+    "participant_details": [
+      {"name": "Sarah (AU)", "role": "Compliance Officer", "style": "Mandatory"},
+      {"name": "Leila (AE)", "role": "Creative Lead", "style": "Engaged"}
+    ],
+    "outcome": "Confirmed all departments have acknowledged and begun implementation of the new data handling policies.",
+    "transcript": [
+      {"speaker": "Sarah", "line": "Leila, just confirming your team has completed the PII handling training. It's mandatory this quarter.", "sentiment": "neutral"},
+      {"speaker": "Leila", "line": "Yes, Sarah. We ran the training yesterday. A few questions came up regarding cloud storage, which we clarified.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-08-27",
+    "topic": "Discussion on Client Retention Metrics",
+    "attendees": ["Max (DE)", "Omar (US)"],
+    "participant_details": [
+      {"name": "Max (DE)", "role": "Sales Head", "style": "Competitive"},
+      {"name": "Omar (US)", "role": "Data Analyst", "style": "Analytical"}
+    ],
+    "outcome": "Identified a sharp drop in retention for clients onboarded in Q2. Agreed to launch a dedicated outreach program.",
+    "transcript": [
+      {"speaker": "Omar", "line": "The churn rate for the Q2 cohort is 12% higher than average, Max. This requires immediate action.", "sentiment": "negative"},
+      {"speaker": "Max", "line": "Wow, that is bad news. We need to talk to the sales team, but first, let's craft a recovery plan with a high-touch customer success effort.", "sentiment": "neutral"},
+      {"speaker": "Omar", "line": "I can segment the clients by usage patterns to prioritize outreach.", "sentiment": "positive"},
+      {"speaker": "Max", "line": "Perfect. Let's schedule a follow-up for the plan next week.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-09-02",
+    "topic": "Vendor Negotiation: Cloud Services",
+    "attendees": ["Priya (IN)", "Sarah (AU)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "Procurement", "style": "Hard-bargaining"},
+      {"name": "Sarah (AU)", "role": "IT Lead", "style": "Needs-focused"}
+    ],
+    "outcome": "Achieved a 5% discount on the 3-year cloud services contract by agreeing to a higher base consumption commitment.",
+    "transcript": [
+      {"speaker": "Priya", "line": "Their initial offer is unacceptable. We need at least a 5% reduction, or we walk.", "sentiment": "negative"},
+      {"speaker": "Sarah", "line": "Priya, the service stability is crucial. Don't compromise quality for price. Can we push for better terms on scaling?", "sentiment": "neutral"},
+      {"speaker": "Priya", "line": "I'll use the commitment as leverage. I secured 5% and fixed pricing on scaling for the first year.", "sentiment": "positive"},
+      {"speaker": "Sarah", "line": "That's a great win, Priya. The engineering team will be pleased.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-09-10",
+    "topic": "Drafting the Q4 Product Roadmap",
+    "attendees": ["Omar (US)", "Kenji (JP)"],
+    "participant_details": [
+      {"name": "Omar (US)", "role": "Product Manager", "style": "Visionary"},
+      {"name": "Kenji (JP)", "role": "UX Designer", "style": "User-centric"}
+    ],
+    "outcome": "Prioritized features for the November release: 'Dark Mode' and 'Advanced Reporting' module.",
+    "transcript": [
+      {"speaker": "Omar", "line": "The vision for Q4 is speed and simplicity. Dark Mode is a must-have for user delight.", "sentiment": "positive"},
+      {"speaker": "Kenji", "line": "From a UX perspective, Dark Mode is straightforward. I'd argue the Advanced Reporting module provides more long-term value.", "sentiment": "neutral"},
+      {"speaker": "Omar", "line": "They are both critical. Let's allocate 60% of dev time to Reporting and 40% to Dark Mode for the November push.", "sentiment": "neutral"},
+      {"speaker": "Kenji", "line": "I can staff the design work to meet that deadline.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-09-18",
+    "topic": "Reviewing the Customer Service Report",
+    "attendees": ["Priya (IN)", "Max (DE)", "Chandra (IN)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "Ops Head", "style": "Efficiency-focused"},
+      {"name": "Max (DE)", "role": "Customer Support Lead", "style": "Empathetic"},
+      {"name": "Chandra (IN)", "role": "Systems Analyst", "style": "Troubleshooting"}
+    ],
+    "outcome": "Identified that 60% of tickets relate to the same single product bug. Chandra's team to treat the bug as P1.",
+    "transcript": [
+      {"speaker": "Max", "line": "Ticket volume is spiking, mostly from the US region. My team is overwhelmed with the same issue repeatedly.", "sentiment": "negative"},
+      {"speaker": "Chandra", "line": "I've reviewed the logs. It's a persistent bug in the 'Export to PDF' function. It was downgraded but needs P1 status immediately.", "sentiment": "neutral"},
+      {"speaker": "Priya", "line": "Agree. Chandra, push all resources onto that fix. Max, assure the team that the fix is incoming.", "sentiment": "positive"},
+      {"speaker": "Chandra", "line": "Consider it done. I'll update the P1 status now.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-09-27",
+    "topic": "Preparation for Board Meeting Presentation",
+    "attendees": ["Omar (US)", "Sarah (AU)"],
+    "participant_details": [
+      {"name": "Omar (US)", "role": "CEO", "style": "Strategic"},
+      {"name": "Sarah (AU)", "role": "Executive Assistant", "style": "Organized"}
+    ],
+    "outcome": "Finalized the deck and speaking points for the Q3 review board meeting. Meeting scheduled for 2025-10-05.",
+    "transcript": [
+      {"speaker": "Omar", "line": "Sarah, how are the slides looking? We need to emphasize the growth in the Asia-Pacific region.", "sentiment": "neutral"},
+      {"speaker": "Sarah", "line": "The slides are polished. I added a new chart specifically highlighting APAC. It looks impressive.", "sentiment": "positive"},
+      {"speaker": "Omar", "line": "Excellent. Please print two copies of the full report and ensure the teleconference line is pre-tested.", "sentiment": "neutral"},
+      {"speaker": "Sarah", "line": "All systems are tested and ready for the board meeting.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-03",
+    "topic": "Evaluating New Market Entry: Brazil",
+    "attendees": ["Max (DE)", "Priya (IN)"],
+    "participant_details": [
+      {"name": "Max (DE)", "role": "Strategy Lead", "style": "Market-expert"},
+      {"name": "Priya (IN)", "role": "Logistics Planner", "style": "Detail-oriented"}
+    ],
+    "outcome": "Decided to postpone market entry into Brazil due to unresolved tax and import complexity. Revisit in Q2 2026.",
+    "transcript": [
+      {"speaker": "Max", "line": "The opportunity in Brazil is huge, but the regulatory overhead is a nightmare.", "sentiment": "negative"},
+      {"speaker": "Priya", "line": "The logistics chain is too fragile right now. We cannot guarantee delivery times, which will hurt our brand.", "sentiment": "negative"},
+      {"speaker": "Max", "line": "Let's table it for now. We don't want to enter a new market with a guaranteed failure point.", "sentiment": "neutral"},
+      {"speaker": "Priya", "line": "Agreed. I'll divert resources to improving our Asia market logistics instead.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-10",
+    "topic": "Final Code Review for V2.1 Release",
+    "attendees": ["Chandra (IN)", "Omar (US)"],
+    "participant_details": [
+      {"name": "Chandra (IN)", "role": "Lead Developer", "style": "Technical"},
+      {"name": "Omar (US)", "role": "Product Owner", "style": "User-focused"}
+    ],
+    "outcome": "Code approved. Scheduled deployment for V2.1 to production environment on 2025-10-15.",
+    "transcript": [
+      {"speaker": "Chandra", "line": "All unit tests are passing, and we've resolved the last two critical bugs. The code is ready for release.", "sentiment": "positive"},
+      {"speaker": "Omar", "line": "Excellent news, Chandra. The marketing team is eager to start promoting the new features. Thank you for the quick turnaround.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-14",
+    "topic": "Training on New Expense Reporting Software",
+    "attendees": ["Priya (IN)", "Leila (AE)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "Finance Trainer", "style": "Informative"},
+      {"name": "Leila (AE)", "role": "Trainee", "style": "Frustrated"}
+    ],
+    "outcome": "All department leads received training on the new platform. Follow-up 1:1 sessions scheduled for Leila's team.",
+    "transcript": [
+      {"speaker": "Priya", "line": "Please remember to attach the original receipt to your expense report, Leila. It is required for all claims over $50.", "sentiment": "neutral"},
+      {"speaker": "Leila", "line": "I understand the requirement, but this new system is so slow. It took me 15 minutes just to upload one receipt!", "sentiment": "negative"},
+      {"speaker": "Priya", "line": "I will pass that feedback on to IT. In the meantime, I can schedule a quick 15-minute follow-up session to help streamline your workflow.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-18",
+    "topic": "Client Onboarding Strategy for Q4",
+    "attendees": ["Max (DE)", "Kenji (JP)"],
+    "participant_details": [
+      {"name": "Max (DE)", "role": "Sales Strategist", "style": "Aggressive"},
+      {"name": "Kenji (JP)", "role": "Customer Success Lead", "style": "Nurturing"}
+    ],
+    "outcome": "Agreed to an aggressive Q4 sales target, but Kenji secured extra resources for the post-sales onboarding team to maintain quality.",
+    "transcript": [
+      {"speaker": "Max", "line": "We're pushing for 30 new enterprise clients in Q4. We need to be aggressive with demos and trials.", "sentiment": "positive"},
+      {"speaker": "Kenji", "line": "I can support the push, but my team will break if we don't hire two more CS specialists. We must ensure success post-sale.", "sentiment": "neutral"},
+      {"speaker": "Max", "line": "I will get you the hiring approval by the end of the week. The client experience is non-negotiable.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-21",
+    "topic": "Finalizing the Annual Report Layout",
+    "attendees": ["Leila (AE)", "Sarah (AU)"],
+    "participant_details": [
+      {"name": "Leila (AE)", "role": "Design Lead", "style": "Aesthetic"},
+      {"name": "Sarah (AU)", "role": "Editor", "style": "Grammatical"}
+    ],
+    "outcome": "Approved the design template for the Annual Report. Leila's team to begin production work.",
+    "transcript": [
+      {"speaker": "Sarah", "line": "Leila, the new layout is elegant and professional. The CEO will love the clean look.", "sentiment": "positive"},
+      {"speaker": "Leila", "line": "Thank you, Sarah. The data visualizations are also much cleaner now, which was a key request.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-25",
+    "topic": "Team Morale and WFH Policy Check-in",
+    "attendees": ["Priya (IN)", "Max (DE)"],
+    "participant_details": [
+      {"name": "Priya (IN)", "role": "HR Manager", "style": "Supportive"},
+      {"name": "Max (DE)", "role": "Team Lead", "style": "Concerned"}
+    ],
+    "outcome": "Discussed the challenges of the current hybrid WFH policy. Agreed to a team-building event to boost morale.",
+    "transcript": [
+      {"speaker": "Max", "line": "Priya, the team is feeling burned out and disconnected. The hybrid model is causing friction.", "sentiment": "negative"},
+      {"speaker": "Priya", "line": "I hear you, Max. Let's schedule a mandatory, fully-in-person team lunch and an outdoor activity next month.", "sentiment": "positive"},
+      {"speaker": "Max", "line": "That would be a great start. A chance to reset the team connection is exactly what we need.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-10-28",
+    "topic": "Review of Server Capacity Planning",
+    "attendees": ["Chandra (IN)", "Omar (US)"],
+    "participant_details": [
+      {"name": "Chandra (IN)", "role": "Infrastructure Manager", "style": "Risk-focused"},
+      {"name": "Omar (US)", "role": "Business Analyst", "style": "Forecasting"}
+    ],
+    "outcome": "Approved the purchase of additional cloud servers for a 30% capacity buffer ahead of the holiday season peak load.",
+    "transcript": [
+      {"speaker": "Omar", "line": "Based on traffic projections, we'll see a 40% load spike in December. Can the current infrastructure handle that?", "sentiment": "neutral"},
+      {"speaker": "Chandra", "line": "No, it's a critical failure point. We need to spin up the extra capacity by November 15th to be safe.", "sentiment": "negative"},
+      {"speaker": "Omar", "line": "Understood. Please initiate the purchase request immediately.", "sentiment": "neutral"},
+      {"speaker": "Chandra", "line": "Request submitted and pending final financial approval.", "sentiment": "positive"}
+    ]
+  },
+  {
+    "date": "2025-11-01",
+    "topic": "Final Sign-off on Marketing Assets",
+    "attendees": ["Max (DE)", "Leila (AE)"],
+    "participant_details": [
+      {"name": "Max (DE)", "role": "Regional Sales", "style": "Approving"},
+      {"name": "Leila (AE)", "role": "Creative Lead", "style": "Executing"}
+    ],
+    "outcome": "All Q4 marketing assets for the EMEA region received final sign-off and were delivered for deployment.",
+    "transcript": [
+      {"speaker": "Max", "line": "Leila, the final set of banner ads looks fantastic. You've captured the brand message perfectly.", "sentiment": "positive"},
+      {"speaker": "Leila", "line": "That's great to hear, Max. The entire package is now available on the shared drive.", "sentiment": "positive"}
+    ]
+  }
+]

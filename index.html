@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynapSync AI Meeting Buddy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.13/main.min.css' rel='stylesheet' />
+    
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.13/index.global.min.js'></script> 
+
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        header { text-align: center; margin-bottom: 2rem; }
+        header h1 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-top: 0;
+        }
+
+        /* CARD AND GRID LAYOUT */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        #post-meeting-section .card { grid-column: 1 / -1; }
+        #rag-section .card { grid-column: 1 / -1; }
+
+        /* TYPOGRAPHY AND ELEMENTS */
+        h2 { margin-top: 0; color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 20px; }
+        h3 { color: #34495e; margin-top: 20px; margin-bottom: 10px; }
+        label, select, button { margin-bottom: 15px; }
+        select, button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        select { border: 1px solid #bdc3c7; background-color: #fff; }
+        button { background-color: #3498db; color: white; border: none; font-weight: 500; }
+        button:hover { background-color: #2980b9; }
+        .result-box, .placeholder {
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #ecf0f1;
+            border-left: 5px solid #3498db;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        .result-box strong { font-weight: 700; color: #2c3e50; }
+        .hidden { display: none !important; }
+        
+        /* LOGIN CARD STYLES (NEW) */
+        .login-card {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); /* Enhanced shadow for emphasis */
+            text-align: center;
+            width: 350px;
+            position: absolute; /* Center it absolutely */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+        .login-card h2 {
+            color: #3498db;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+            border-bottom: none; /* Override general h2 border */
+        }
+        .login-card p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        #login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 15px; /* Adjust spacing */
+        }
+        #login-btn:hover { background-color: #219d55; }
+        #error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-weight: 500;
+            display: none;
+        }
+        .security-note {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #34495e;
+            padding-top: 15px;
+            border-top: 1px dashed #ecf0f1;
+        }
+        /* END LOGIN CARD STYLES */
+
+
+        /* APPLICATION CONTENT STYLES (EXISTING) */
+        #agenda-container strong { color: #e67e22; }
+        .briefing-columns { display: flex; gap: 20px; }
+        .briefing-card { flex: 1; background-color: #f8f9fa; padding: 15px; border-radius: 5px; }
+        .chart-container { position: relative; height: 250px; width: 100%; margin: 20px 0; }
+        .progress-bar-container { width: 100%; background-color: #ecf0f1; border-radius: 5px; margin: 15px 0; }
+        .progress-bar { height: 20px; width: 0%; background-color: #27ae60; border-radius: 5px; transition: width 0.5s ease-in-out; text-align: center; color: white; line-height: 20px;}
+        .checklist-item { display: flex; align-items: center; margin-bottom: 10px; padding: 5px 0; border-bottom: 1px dashed #ecf0f1; }
+        .checklist-item input { margin-right: 10px; width: 20px; height: 20px; cursor: pointer; }
+        .checklist-item label { margin-bottom: 0; flex-grow: 1; cursor: pointer; }
+        .checklist-item.completed label { text-decoration: line-through; color: #95a5a6; }
+        #email-container { background-color: #f4f7f9; border: 1px solid #bdc3c7; padding: 15px; border-radius: 5px; margin-top: 10px; }
+        #email-content { white-space: pre-wrap; font-family: monospace; font-size: 0.9rem; line-height: 1.4; background: #fff; padding: 10px; border-radius: 3px; }
+        #scorecard-summary { background-color: #fff3e0; border: 1px solid #ffcc80; padding: 10px; border-radius: 5px; font-weight: 500; color: #e67e22; margin-bottom: 20px; }
+        .scorecard-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .score-bar-bg { flex-grow: 1; height: 10px; background-color: #ecf0f1; border-radius: 5px; margin: 0 10px; overflow: hidden; }
+        .score-bar { height: 100%; background-color: #2ecc71; transition: width 0.5s; }
+        #interceptor-tip { min-height: 50px; margin-top: 15px; padding: 15px; border-radius: 5px; background-color: #f8d7da; border-left: 5px solid #dc3545; color: #721c24; font-weight: 500; }
+        #interceptor-tip strong { color: #dc3545; }
+        #chat-box { display: flex; flex-direction: column; height: 400px; border: 1px solid #bdc3c7; border-radius: 5px; overflow: hidden; }
+        #chat-messages { flex-grow: 1; padding: 15px; overflow-y: auto; background-color: #fcfcfc; }
+        .chat-message { margin-bottom: 10px; padding: 8px; border-radius: 8px; line-height: 1.4; max-width: 85%; }
+        .chat-message.user { background-color: #e3f2fd; margin-left: auto; text-align: right; border-bottom-right-radius: 0; }
+        .chat-message.ai { background-color: #e8f5e9; margin-right: auto; border-bottom-left-radius: 0; }
+        .chat-message.error-message { background-color: #fdd; color: #e74c3c; border: 1px solid #e74c3c; font-size: 0.9em; }
+        .chat-input-group { display: flex; border-top: 1px solid #bdc3c7; padding: 10px; background-color: #fff; }
+        #chat-input { flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-right: 10px; font-size: 1rem; }
+        #rag-source-display pre { white-space: pre-wrap; font-family: monospace; font-size: 0.85rem; background-color: #fff; padding: 10px; border-radius: 3px; }
+        #digest-output { margin-top: 15px; background-color: #f8f8ff; border: 1px solid #dcdce6; padding: 15px; border-radius: 5px; }
+        .placeholder.error { background-color: #fdd; border-left-color: #e74c3c; color: #c0392b; }
+        #topic-trends-container { margin-top: 30px; padding: 15px; border-radius: 8px; background-color: #fff8e1; border: 1px solid #ffecb3; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card" id="login-card">
+        <h2>SynapSync Login</h2>
+        <p>User Segmentation Mockup</p>
+        
+        <div class="input-group">
+            <label for="username">User Email (Mock ID)</label>
+            <input type="email" id="username" value="priya@zoho.com" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Password (Any Value)</label>
+            <input type="password" id="password" value="hackathon" required>
+        </div>
+        <button id="login-btn">Secure Login via OAuth Mock</button>
+        <div id="error-message">Invalid credentials or permissions.</div>
+
+        <div class="security-note">
+            In production, we use **OAuth 2.0** to retrieve calendar data. No passwords or raw calendar data are stored.
+        </div>
+    </div>
+
+
+    <div id="main-app-content" class="hidden">
+        <header>
+            <h1>🤖 Synapse AI</h1>
+            <p class="subtitle">From wasted time to real progress.</p>
+        </header>
+        <main class="container">
+            <section class="card" id="planning-section">
+                <h2>1. Plan Your Next Meeting</h2>
+                
+                <div id='full-calendar-container' style="height: 400px; margin-bottom: 20px;"></div>
+                
+                <label for="meeting-type">Select Meeting Type:</label>
+                <select id="meeting-type">
+                    <option value="Quarterly Business Review">Quarterly Business Review</option>
+                    <option value="Quick Sync">Quick Sync</option>
+                </select>
+                <button id="find-slot-btn">Find Optimal Focus Slot (OFS)</button>
+                <div id="slot-result" class="result-box"></div>
+                <div id="invite-section" class="hidden">
+                    <h3>Ready to Schedule?</h3>
+                    <button id="send-invite-btn">✉️ Send Invite & Prep Notes</button>
+                </div>
+            </section>
+
+            <section class="card" id="agenda-section">
+                <h2>2. AI-Generated Prep Materials</h2>
+                
+                <div id="agenda-container">
+                    <p class="placeholder">Click 'Send Invite' to generate the meeting agenda.</p>
+                </div>
+                
+                <div id="topic-trends-container">
+                </div>
+                
+                <div id="briefing-container" class="hidden">
+                    <h3>Personalized AI Briefings</h3>
+                    <div class="briefing-columns">
+                        <div id="briefing-priya"></div>
+                        <div id="briefing-max"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="container" id="rag-section">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>3. AI Knowledge Base Chatbot (RAG)</h2>
+                <p class="subtitle" style="margin-top: -10px;">Ask about past decisions. Powered by local TinyLlama.</p>
+                <div id="chat-box">
+                    <div id="chat-messages">
+                        <div class="chat-message ai"><strong>AI:</strong> Ask me about past meeting outcomes or decisions! (e.g., "What was decided on Product X?")</div>
+                    </div>
+                    <div class="chat-input-group">
+                        <input type="text" id="chat-input" placeholder="Ask your question here..." />
+                        <button id="send-chat-btn">Send</button>
+                    </div>
+                </div>
+                <div id="rag-source-display" class="result-box hidden" style="margin-top: 15px; border-left-color: #f39c12; background-color: #fef7e9;">
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="post-meeting-section">
+            <div class="card">
+                <h2>4. Post-Meeting Intelligence & Action</h2>
+                
+                <h3>Partnership Health (Last Meeting's Sentiment Arc)</h3>
+                <div class="chart-container">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+                
+                <h3>Cross-Meeting Partnership Scorecard</h3>
+                <div id="scorecard-container">
+                    <p class="placeholder">Loading scorecard...</p>
+                </div>
+                
+                <h3>Gamified Follow-Up Checklist</h3>
+                <p>Complete your tasks to boost progress. Every action builds trust!</p>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="follow-up-checklist">
+                </div>
+
+                <div id="digest-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ecf0f1;">
+                    <h3>Proactive Decision Digest</h3>
+                    <p>Synthesize all past meeting outcomes and pending tasks into one executive summary.</p>
+                    <button id="generate-digest-btn">📰 Generate Decision Digest</button>
+                    <div id="digest-output" class="hidden">
+                    </div>
+                </div>
+
+
+                <div id="interceptor-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ecf0f1;">
+                    <h3>Real-Time Risk Interceptor (SIMULATION)</h3>
+                    <p>Simulate a moment of tension and receive an immediate AI intervention tip based on the person's profile.</p>
+                    <button id="interceptor-btn">🚨 Simulate Conflict: Max Raises a Problem</button>
+                    <div id="interceptor-tip" class="hidden">
+                    </div>
+                </div>
+
+                <div id="email-section">
+                    <h3>Close the Loop Instantly</h3>
+                    <button id="draft-email-btn">🚀 Draft AI Follow-up Email</button>
+                    <div id="email-container" class="hidden">
+                        <h4>Generated Email Draft:</h4>
+                        <pre id="email-content"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div> <script>
+        // script.js combined here
+        document.addEventListener('DOMContentLoaded', () => {
+            const API_BASE_URL = 'http://127.0.0.1:5001';
+
+            // --- LOGIN ELEMENT SELECTORS ---
+            const loginCard = document.getElementById('login-card');
+            const mainAppContent = document.getElementById('main-app-content');
+            const loginBtn = document.getElementById('login-btn');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorMessageDiv = document.getElementById('error-message');
+            
+            const AUTH_MOCK_USER = "priya@zoho.com";
+            const AUTH_MOCK_PASS = "hackathon"; // Any value works for the mock
+            
+            // --- LOGIN HANDLER ---
+            function handleLogin() {
+                errorMessageDiv.style.display = 'none';
+
+                const username = usernameInput.value.trim().toLowerCase();
+                const password = passwordInput.value.trim();
+
+                // Mock Authentication Check
+                if (username === AUTH_MOCK_USER && password) {
+                    // MOCK SUCCESS: Store the user ID and authenticate flag
+                    localStorage.setItem('synapsync_user_id', username);
+                    localStorage.setItem('isAuthenticated', 'true');
+                    
+                    // Hide login, show main app, and start loading data
+                    loginCard.classList.add('hidden');
+                    mainAppContent.classList.remove('hidden');
+                    
+                    // Start application initialization process
+                    loadInitialData(); 
+                    initializeFullCalendar();
+                } else {
+                    errorMessageDiv.style.display = 'block';
+                }
+            }
+
+            // Initial check: if already authenticated, bypass login
+            if (localStorage.getItem('isAuthenticated') === 'true') {
+                loginCard.classList.add('hidden');
+                mainAppContent.classList.remove('hidden');
+            } else {
+                loginCard.classList.remove('hidden');
+                mainAppContent.classList.add('hidden');
+            }
+
+            // Attach login listener
+            loginBtn.addEventListener('click', handleLogin);
+            passwordInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+
+
+            // --- APPLICATION ELEMENT SELECTORS ---
+            const findSlotBtn = document.getElementById('find-slot-btn');
+            const sendInviteBtn = document.getElementById('send-invite-btn');
+            const meetingTypeSelect = document.getElementById('meeting-type');
+            const slotResultDiv = document.getElementById('slot-result');
+            const inviteSection = document.getElementById('invite-section');
+            const agendaContainer = document.getElementById('agenda-container');
+            const checklistDiv = document.getElementById('follow-up-checklist');
+            const progressBar = document.getElementById('progress-bar');
+            const briefingContainer = document.getElementById('briefing-container');
+            const briefingPriyaDiv = document.getElementById('briefing-priya');
+            const briefingMaxDiv = document.getElementById('briefing-max');
+            const sentimentChartCanvas = document.getElementById('sentimentChart');
+            const draftEmailBtn = document.getElementById('draft-email-btn');
+            const emailContainer = document.getElementById('email-container');
+            const emailContent = document.getElementById('email-content');
+            const scorecardContainer = document.getElementById('scorecard-container');
+            const interceptorBtn = document.getElementById('interceptor-btn');
+            const interceptorTipDiv = document.getElementById('interceptor-tip');
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+            const sendChatBtn = document.getElementById('send-chat-btn');
+            const ragSourceDisplay = document.getElementById('rag-source-display');
+            const generateDigestBtn = document.getElementById('generate-digest-btn'); 
+            const digestOutput = document.getElementById('digest-output'); 
+            const topicTrendsContainer = document.getElementById('topic-trends-container');
+            
+            // --- State ---
+            let followUpTasks = [];
+            let sentimentChart = null; // To hold the chart instance
+
+            // --- API Fetch Functions (OFS, Agenda, Briefing, Email) ---
+            async function findOptimalSlot() {
+                slotResultDiv.innerHTML = `<p class="placeholder">Analyzing calendars and biorhythms...</p>`;
+                try {
+                    const response = await fetch(`${API_BASE_URL}/find_slot`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ meeting_type: meetingTypeSelect.value })
+                    });
+                    const data = await response.json();
+                    displaySlot(data);
+                } catch (error) {
+                    slotResultDiv.innerHTML = `<p class="placeholder error">Error finding slot. Is the API running?</p>`;
+                }
+            }
+
+            async function generateAgenda() {
+                agendaContainer.innerHTML = `<p class="placeholder">Generating data-driven agenda...</p>`;
+                try {
+                    const response = await fetch(`${API_BASE_URL}/generate_agenda`);
+                    const data = await response.json();
+                    displayAgenda(data);
+                    loadTopicTrends(); 
+                    generateBriefing();
+                } catch (error) {
+                    agendaContainer.innerHTML = `<p class="placeholder error">Error generating agenda. Check API.</p>`;
+                }
+            }
+            
+            async function generateBriefing() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/generate_briefing`);
+                    const data = await response.json();
+                    displayBriefing(data);
+                } catch (error) {
+                    briefingPriyaDiv.innerHTML = `<div class="briefing-card"><h4>Briefing for Priya (Vendor Lead)</h4><ul><li>Contextual data goes here.</li></ul></div>`;
+                    briefingMaxDiv.innerHTML = `<div class="briefing-card"><h4>Briefing for Max (Distributor)</h4><ul><li>Contextual data goes here.</li></ul></div>`;
+                    briefingContainer.classList.remove('hidden');
+                }
+            }
+
+            async function draftEmail() {
+                draftEmailBtn.disabled = true;
+                draftEmailBtn.textContent = 'Drafting...';
+                try {
+                    const response = await fetch(`${API_BASE_URL}/draft_email`);
+                    const data = await response.json();
+                    displayEmail(data);
+                } catch (error) {
+                    emailContainer.classList.remove('hidden');
+                    emailContent.textContent = `Error drafting email: Check API.`;
+                } finally {
+                    draftEmailBtn.disabled = false;
+                    draftEmailBtn.textContent = '🚀 Draft AI Follow-up Email';
+                }
+            }
+
+            async function loadInitialData() {
+                // Only run this if the app is visible (i.e., authenticated)
+                if (mainAppContent.classList.contains('hidden')) return;
+
+                try {
+                    checklistDiv.innerHTML = `<p class="placeholder">Loading tasks...</p>`;
+                    scorecardContainer.innerHTML = `<p class="placeholder">Loading scorecard...</p>`;
+
+                    const response = await fetch(`${API_BASE_URL}/get_initial_data`);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const data = await response.json();
+                    
+                    followUpTasks = data.follow_ups.map(task => ({ 
+                        ...task, 
+                        completed: task.status === 'completed',
+                        due_date: task.due_date || 'N/A' 
+                    })); 
+                    
+                    displaySentimentTimeline(data.transcript); 
+                    renderChecklist(); 
+                    loadPartnershipScorecard();
+
+                } catch (error) {
+                    console.error("Error loading initial data. Is the Flask API running?", error);
+                    checklistDiv.innerHTML = `<p class="placeholder error">Error: Could not load data. Check console and API (http://127.0.0.1:5001).</p>`;
+                    scorecardContainer.innerHTML = `<p class="placeholder error">Error: Could not load data. Check console and API (http://127.0.0.1:5001).</p>`;
+                }
+            }
+
+            // --- RAG Chatbot Functions ---
+
+            function appendMessage(sender, text, isError = false) {
+                const messageElement = document.createElement('div');
+                messageElement.className = `chat-message ${sender} ${isError ? 'error-message' : ''}`;
+                messageElement.innerHTML = `<strong>${sender === 'user' ? 'You' : 'AI'}:</strong> ${text}`;
+                chatMessages.appendChild(messageElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            async function sendChatMessageToRAG(query) {
+                ragSourceDisplay.classList.add('hidden');
+                ragSourceDisplay.innerHTML = '';
+
+                appendMessage('user', query);
+                chatInput.value = '';
+                sendChatBtn.disabled = true;
+
+                appendMessage('ai', 'Thinking... (Contacting TinyLlama via Ollama)', true);
+                
+                try {
+                    const response = await fetch(`${API_BASE_URL}/rag_chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: query })
+                    });
+
+                    const data = await response.json();
+                    
+                    chatMessages.removeChild(chatMessages.lastChild); 
+
+                    if (data.response.includes("ERROR:")) {
+                        appendMessage('ai', data.response, true);
+                    } else {
+                        appendMessage('ai', data.response);
+                        
+                        if (data.source && data.source !== "No specific past meeting records found that match the query.") {
+                            ragSourceDisplay.classList.remove('hidden');
+                            ragSourceDisplay.innerHTML = `
+                                <strong>AI's Knowledge Source (RAG Retrieval)</strong>
+                                <pre>${data.source}</pre>
+                            `;
+                        }
+                    }
+                } catch (error) {
+                    console.error("RAG Chat Error:", error);
+                    if (chatMessages.lastChild) {
+                        chatMessages.removeChild(chatMessages.lastChild);
+                    }
+                    appendMessage('ai', `Connection Error: Cannot reach API. Is Flask running?`, true);
+                } finally {
+                    sendChatBtn.disabled = false;
+                }
+            }
+
+            function handleChatInput(event) {
+                if (event.type === 'click' || (event.type === 'keydown' && event.key === 'Enter')) {
+                    const query = chatInput.value.trim();
+                    if (query) {
+                        sendChatMessageToRAG(query);
+                    }
+                }
+            }
+
+            // --- Topic Cluster Analysis ---
+            async function loadTopicTrends() {
+                topicTrendsContainer.innerHTML = `<p class="placeholder">Analyzing past transcripts for recurring issues...</p>`;
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/get_topic_trends`);
+                    if (!response.ok) {
+                        throw new Error(`API returned status ${response.status}`);
+                    }
+                    const data = await response.json();
+                    displayTopicTrends(data);
+
+                } catch (error) {
+                    topicTrendsContainer.innerHTML = `<p class="placeholder error">Error loading Topic Trends. Check console and API (Is /get_topic_trends working?).</p>`;
+                }
+            }
+
+            function displayTopicTrends(data) {
+                let html = '<h3>🚨 Recurring Risk Themes (Unresolved Issues)</h3>';
+                html += `<p style="font-size: 0.9em; margin-top: -10px;">${data.summary.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>`;
+                
+                if (data.top_themes && data.top_themes.length > 0) {
+                    html += '<ul style="list-style-type: none; padding: 0;">';
+                    data.top_themes.forEach(theme => {
+                        html += `
+                            <li style="margin-bottom: 5px; background-color: #ffe0e0; padding: 5px 10px; border-radius: 4px; color: #cc0000;">
+                                <strong>${theme.theme}</strong> mentioned ${theme.count} times in past meetings.
+                            </li>
+                        `;
+                    });
+                    html += '</ul>';
+                } else {
+                     html += `<p style="font-size: 0.9em;">No significant recurring risks detected.</p>`;
+                }
+                
+                topicTrendsContainer.innerHTML = html;
+            }
+            
+            // --- Partnership Scorecard Load ---
+            async function loadPartnershipScorecard() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/get_partnership_scorecard`);
+                    const data = await response.json();
+                    displayScorecard(data);
+                } catch (error) {
+                    scorecardContainer.innerHTML = `<p class="placeholder error">Error loading Scorecard. Check API.</p>`;
+                }
+            }
+
+            // --- Real-Time Risk Interceptor Trigger ---
+            async function triggerRiskInterceptor() {
+                interceptorBtn.disabled = true;
+                interceptorBtn.textContent = 'Analyzing Response...';
+                interceptorTipDiv.classList.add('hidden'); 
+                interceptorTipDiv.innerHTML = ''; 
+                
+                try {
+                    const response = await fetch(`${API_BASE_URL}/get_interception_tip`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ speaker: 'Max (DE)', topic: 'delivery timeline risk' })
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`API returned status ${response.status}: ${errorText}`);
+                    }
+                    
+                    const responseText = await response.text();
+                    if (!responseText) {
+                        throw new Error("API returned an empty response text.");
+                    }
+                    const data = JSON.parse(responseText); 
+                    
+                    displayInterceptorTip(data);
+
+                } catch (error) {
+                    console.error("Error during interception simulation:", error);
+                    interceptorTipDiv.classList.remove('hidden');
+                    interceptorTipDiv.style.backgroundColor = '#f8d7da'; 
+                    
+                    let message = error.message;
+                    if (error.message.includes('Failed to fetch')) {
+                        message = "Failed to connect to Flask API. **Is your server running on http://127.0.0.1:5001?**";
+                    } else if (error.message.includes('API returned status 404')) {
+                        message = "404 Error: The `/get_interception_tip` endpoint is missing in `api.py`.";
+                    }
+                    
+                    interceptorTipDiv.innerHTML = `
+                        🚨 **ERROR!** Interception failed.<br>
+                        Please check your console for details.<br>
+                        Console Error: <em>${message}</em>
+                    `;
+                } finally {
+                    interceptorBtn.disabled = false;
+                    interceptorBtn.textContent = '🚨 Simulate Conflict: Max Raises a Problem';
+                }
+            }
+
+            // --- Decision Digest Generation ---
+            async function generateDecisionDigest() {
+                generateDigestBtn.disabled = true;
+                generateDigestBtn.textContent = 'Analyzing Records...';
+                digestOutput.innerHTML = '';
+                digestOutput.classList.remove('hidden');
+
+                const query = "Summarize all key decisions made and all pending follow-up tasks (owner and due date) from all past meetings into a clear, numbered executive digest.";
+                
+                try {
+                    const response = await fetch(`${API_BASE_URL}/rag_chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: query })
+                    });
+
+                    const data = await response.json();
+
+                    digestOutput.innerHTML = `
+                        <h4>Executive Decision Digest:</h4>
+                        <pre>${data.response}</pre>
+                        <p class="rag-note" style="font-size: 0.9em; margin-top: 10px;">
+                            <strong style="color: #f39c12;">AI Source:</strong> Decisions synthesized from historical records.
+                        </p>
+                    `;
+                    
+                    if (data.response.includes("ERROR:") || data.response.includes("Could not connect to Ollama")) {
+                        digestOutput.innerHTML = `<p class="placeholder error">Error generating digest: ${data.response}</p>`;
+                    }
+
+                } catch (error) {
+                    console.error("Digest generation error:", error);
+                    digestOutput.innerHTML = `<p class="placeholder error">Fatal error connecting to API for digest generation. Check console.</p>`;
+                } finally {
+                    generateDigestBtn.disabled = false;
+                    generateDigestBtn.textContent = '📰 Generate Decision Digest';
+                }
+            }
+
+
+            // --- DOM Update Functions (Display) ---
+            function displaySlot(data) {
+                if (data && data.chennai_time) {
+                    slotResultDiv.innerHTML = `
+                        <p><strong>Optimal Slot Found (Score: ${data.score})</strong></p>
+                        <p><strong>Zoho (Chennai):</strong> ${data.chennai_time}</p>
+                        <p><strong>Distributor (Berlin):</strong> ${data.berlin_time}</p>
+                    `;
+                    inviteSection.classList.remove('hidden');
+                } else {
+                    slotResultDiv.innerHTML = `<p class="placeholder">No suitable overlapping slots found.</p>`;
+                    inviteSection.classList.add('hidden');
+                }
+            }
+
+            function displayAgenda(data) {
+                agendaContainer.innerHTML = `
+                    <h3>${data.meeting_title}</h3>
+                    <p><strong>Attendees:</strong> ${data.attendees.join(', ')}</p>
+                    <h4>Pre-Meeting Context:</h4>
+                    <ul>${data.pre_meeting_context.map(item => `<li>- ${item}</li>`).join('')}</ul>
+                    <h4>Data-Driven Agenda Items:</h4>
+                    <ul>${data.data_driven_agenda_items.map(item => `<li>${item.replace(/\*(.*?)\*/g, '<strong>$1</strong>')}</li>`).join('')}</ul>
+                    <p><em>${data.ai_generated_notes}</em></p>
+                `;
+            }
+            
+            function displayBriefing(data) {
+                briefingPriyaDiv.innerHTML = `
+                    <div class="briefing-card">
+                        <h4>Briefing for Priya (Vendor Lead)</h4>
+                        <ul>${data['Priya (IN)'].map(item => `<li>${item}</li>`).join('')}</ul>
+                    </div>
+                `;
+                briefingMaxDiv.innerHTML = `
+                    <div class="briefing-card">
+                        <h4>Briefing for Max (Distributor)</h4>
+                        <ul>${data['Max (DE)'].map(item => `<li>${item}</li>`).join('')}</ul>
+                    </div>
+                `;
+                briefingContainer.classList.remove('hidden');
+            }
+
+            function displaySentimentTimeline(transcript) {
+                if (sentimentChart) {
+                    sentimentChart.destroy(); 
+                }
+                
+                const labels = transcript.map((_, index) => `Turn ${index + 1}`);
+                const dataPoints = transcript.map(item => {
+                    if (item.sentiment === 'positive') return 1;
+                    if (item.sentiment === 'negative') return -1;
+                    return 0;
+                });
+
+                sentimentChart = new Chart(sentimentChartCanvas, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Conversation Sentiment',
+                            data: dataPoints,
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointBackgroundColor: (context) => {
+                                const value = context.raw;
+                                if (value > 0) return '#27ae60'; // Positive
+                                if (value < 0) return '#e74c3c'; // Negative
+                                return '#95a5a6'; // Neutral
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                ticks: {
+                                    callback: function(value) {
+                                        if (value === 1) return 'Positive 😊';
+                                        if (value === -1) return 'Negative 😟';
+                                        if (value === 0) return 'Neutral 😐';
+                                    }
+                                },
+                                min: -1.5,
+                                max: 1.5
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function displayEmail(data) {
+                emailContent.textContent = data.body;
+                emailContainer.classList.remove('hidden');
+            }
+
+            function renderChecklist() {
+                checklistDiv.innerHTML = ''; 
+                
+                if (followUpTasks.length === 0) {
+                    checklistDiv.innerHTML = `<p class="placeholder">No follow-up tasks currently assigned.</p>`;
+                }
+
+                followUpTasks.forEach((task, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'checklist-item';
+                    
+                    if (task.completed) item.classList.add('completed'); 
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = task.completed;
+                    checkbox.id = `task-${index}`;
+
+                    checkbox.addEventListener('change', () => {
+                        followUpTasks[index].completed = checkbox.checked; 
+                        item.classList.toggle('completed'); 
+                        updateProgress(); 
+                    });
+
+                    const label = document.createElement('label');
+                    label.setAttribute('for', `task-${index}`);
+                    label.textContent = `${task.task} (Owner: ${task.owner} | Due: ${task.due_date})`; 
+                    
+                    item.appendChild(checkbox);
+                    item.appendChild(label);
+                    checklistDiv.appendChild(item);
+                });
+                
+                updateProgress();
+            }
+            
+            function updateProgress() {
+                const completedCount = followUpTasks.filter(t => t.completed).length;
+                const totalCount = followUpTasks.length;
+
+                if (totalCount === 0) {
+                    progressBar.style.width = '0%';
+                    progressBar.textContent = '0%';
+                    return;
+                }
+
+                const progressPercentage = (completedCount / totalCount) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+                progressBar.textContent = `${Math.round(progressPercentage)}%`;
+            }
+
+            function displayScorecard(data) {
+                let html = `<div id="scorecard-summary">${data.summary}</div>`;
+                data.scorecard.forEach(item => {
+                    const color = item.score_pct < 60 ? '#e74c3c' : '#2ecc71';
+                    
+                    html += `
+                        <div class="scorecard-item">
+                            <span>${item.owner}</span>
+                            <div class="score-bar-bg">
+                                <div class="score-bar" style="width: ${item.score_pct}%; background-color: ${color};"></div>
+                            </div>
+                            <span>${item.score_pct}% Complete (${item.completed}/${item.total})</span>
+                        </div>
+                    `;
+                });
+                scorecardContainer.innerHTML = html;
+            }
+
+            function displayInterceptorTip(data) {
+                interceptorTipDiv.classList.remove('hidden');
+                interceptorTipDiv.style.backgroundColor = '#f8d7da'; 
+                
+                interceptorTipDiv.innerHTML = `
+                    🚨 **INTERCEPTION ALERT!**<br>
+                    <strong>${data.speaker}</strong> just raised a negative point about <strong>${data.topic}</strong>.<br>
+                    <p style="margin-top: 5px;">${data.tip.replace(/\*(.*?)\*/g, '<strong>$1</strong>')}</p>
+                `;
+            }
+            
+            function initializeFullCalendar() {
+                var calendarEl = document.getElementById('full-calendar-container');
+
+                if (calendarEl) {
+                    var calendar = new FullCalendar.Calendar(calendarEl, {
+                        initialView: 'dayGridMonth', 
+                        headerToolbar: {
+                            left: 'prev,next today',
+                            center: 'title',
+                            right: 'dayGridMonth,timeGridWeek' 
+                        },
+                        height: 'auto', 
+                        events: [
+                            { title: 'OFS Slot', start: '2025-09-27T10:30:00', color: '#2ecc71' },
+                            { title: 'QBR Prep', start: '2025-09-28' },
+                            { title: 'Sync with Priya', start: '2025-09-29T10:00:00', end: '2025-09-29T11:00:00', color: '#e67e22' },
+                            { title: 'Distributor Check-in', start: '2025-09-30T14:30:00', color: '#3498db' }
+                        ],
+                        eventClick: function(info) {
+                            alert('Event: ' + info.event.title + '\nStarts: ' + info.event.start.toLocaleString());
+                        }
+                    });
+                    calendar.render();
+                }
+            }
+
+
+            // --- Event Listeners ---
+            findSlotBtn.addEventListener('click', findOptimalSlot);
+            sendInviteBtn.addEventListener('click', generateAgenda);
+            draftEmailBtn.addEventListener('click', draftEmail);
+            interceptorBtn.addEventListener('click', triggerRiskInterceptor); 
+            sendChatBtn.addEventListener('click', handleChatInput);
+            chatInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault(); // Prevent newline in input
+                    handleChatInput(event);
+                }
+            });
+            generateDigestBtn.addEventListener('click', generateDecisionDigest); 
+
+
+            // --- Initial Load (if authenticated) ---
+            if (localStorage.getItem('isAuthenticated') === 'true') {
+                loadInitialData();
+                initializeFullCalendar();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+month,product,region,licenses_sold,customer
+June,Product X,Germany,100,Various
+July,Product X,Germany,105,Various
+August,Product X,Germany,95,Various
+August,Product B,Germany,250,Various
+August,Product C,Germany,50,NewCorp Inc.
+September,Product X,Germany,115,Various
+September,Product A,USA,300,ABC Tech Solutions
+September,Product Y,USA,500,Various
+September,Product Z,India,120,Various
+October,Product X,Germany,110,Various
+October,Product B,Germany,260,Various
+October,Product A,USA,320,Various
+October,Product Y,USA,550,Various
+October,Product Z,India,135,Various
+October,Product C,India,75,Acme Corp.
+November,Product X,Germany,150,Various
+November,Product A,USA,400,TechCo Global
+November,Product B,India,200,Various
+November,Product Y,USA,600,Various
+November,Product Z,India,150,Global Systems
